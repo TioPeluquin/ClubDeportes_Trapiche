@@ -14,6 +14,13 @@ $rutas = [
     'dashboard' => DashboardController::class,
     'jugadores' => JugadoresController::class,
     'perfil'    => PerfilController::class,
+    'trabajadores' => TrabajadoresController::class,
+    'directiva'    => DirectivaController::class,
+    'asociaciones' => AsociacionesController::class,
+    'simpatizantes' => SimpatizantesController::class,
+    'clientes'     => ClientesController::class,
+    'productos'    => ProductosController::class,
+    'calendario'   => CalendarioController::class,
 ];
 
 $c = $_GET['c'] ?? (Auth::check() ? 'dashboard' : 'auth');

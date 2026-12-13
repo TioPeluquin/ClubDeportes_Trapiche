@@ -51,10 +51,20 @@ Flujo de una petición: `index.php` → `Controlador` → `Validator` → `Model
 - Cada cambio queda en la tabla `auditoria` con el **usuario real** que lo hizo.
 - Carpetas internas protegidas con `.htaccess`.
 
+## CRUD genérico (Fase 3)
+
+Los 7 mantenedores (trabajadores, directiva, asociaciones, simpatizantes, clientes, productos y calendario) comparten un mismo motor:
+
+- `core/CrudController.php`: listar, crear, editar y eliminar (con permisos, CSRF y mensajes).
+- `core/CrudValidator.php`: valida según la definición de campos del módulo.
+- `core/CrudModel.php`: consultas preparadas, búsqueda, filtros y paginación.
+- `app/views/crud/`: listado (tabla en PC, tarjetas en celular) y formulario.
+- Cada módulo (`app/controllers/*Controller.php`) solo **describe** sus campos; para agregar uno nuevo basta con una clase pequeña.
+
 ## Avance por fases
 
 - [x] **Fase 1** · Base de datos blindada (`database/README_FASE1.md`)
 - [x] **Fase 2** · Arquitectura MVC, login y roles, panel, CRUD de jugadores, cambio de clave
-- [ ] **Fase 3** · CRUD de trabajadores, directiva, asociaciones, simpatizantes, clientes, productos y calendario
+- [x] **Fase 3** · CRUD de trabajadores, directiva, asociaciones, simpatizantes, clientes, productos y calendario
 - [ ] **Fase 4** · Ventas con detalle, donaciones, pagos, asistencias y tesorería
 - [ ] **Fase 5** · Informes, pulido y documentación final
