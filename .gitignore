@@ -1,0 +1,8 @@
+config/config.local.php
+*.log
+.DS_Store
+Thumbs.db
+
+# Imágenes subidas por los usuarios
+uploads/*/*
+!uploads/*/.gitkeep

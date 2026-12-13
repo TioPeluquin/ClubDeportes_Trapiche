@@ -1,0 +1,6 @@
+<?php
+// Copia este archivo como config.local.php y ajusta lo que necesites.
+return [
+    'db'  => ['pass' => ''],          // clave de MySQL si la cambiaste
+    'app' => ['debug' => false],
+];
