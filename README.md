@@ -62,7 +62,7 @@ Flujo de una petición: `index.php` → `Controlador` → `Validator` → `Model
 | Login / cierre de sesión | `AuthController` + `core/Auth.php` (bcrypt, bloqueo por intentos) |
 | ≥ 2 roles con permisos | Presidente, Tesorero y Secretaria (`config/permisos.php`, validado en el servidor) |
 | Hash seguro de claves | `password_hash()` (bcrypt) |
-| ≥ 4 triggers (2 con inserción/actualización en otra tabla, 2 con IF/CASE) | `database/fase1_migracion.sql`: p. ej. `trg_ventas_productos_*` (stock y total), movimientos de tesorería automáticos, validaciones de RUT/edad/cargo |
+| ≥ 4 triggers (2 con inserción/actualización en otra tabla, 2 con IF/CASE) | `database/fase1_migracion.sql`: p. ej. `trg_detalle_*` (stock y total de la venta), `trg_ventas_ai` y `trg_donaciones_ai` (movimiento de tesorería), movimientos de tesorería automáticos, validaciones de RUT/edad/cargo |
 | ≥ 3 procedimientos llamados desde PHP | `sp_crear_venta`, `sp_agregar_item_venta` (`app/models/Venta.php`), `sp_pagar_sueldo`, `sp_anular_pago` (`PagosController`) |
 
 ## CRUD genérico (Fase 3)
