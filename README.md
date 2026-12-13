@@ -10,6 +10,7 @@ login por roles y CRUD con diseño responsive (Bootstrap 5, funciona en celular)
 3. En `http://localhost/phpmyadmin` crea la base `cd_trapiche` (cotejamiento `utf8mb4_general_ci`) y, con ella seleccionada, **importa en este orden**:
    1. `cd_trapiche.sql` (tablas y datos originales)
    2. `database/fase1_migracion.sql` (reglas, triggers, auditoría, vistas, usuarios)
+   3. `database/fase4_migracion.sql` (columna de imagen de productos)
 4. Abre `http://localhost/ClubDeportes_Trapiche/` e ingresa.
 
 Si tu MySQL tiene clave, copia `config/config.local.php.example` como `config/config.local.php` y ajústala.
