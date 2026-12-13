@@ -14,6 +14,7 @@ final class CrudValidator
         $datos = []; $err = [];
         foreach ($campos as $k => $c) {
             if (!empty($c['solo_crear']) && $esEdicion) { continue; }   // la clave no se edita
+            if ($c['tipo'] === 'imagen') { continue; }                   // se procesa aparte (Upload)
             $label = $c['label'];
             $raw = $in[$k] ?? '';
             $v = is_string($raw) ? trim($raw) : '';

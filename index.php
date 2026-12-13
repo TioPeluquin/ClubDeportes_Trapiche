@@ -21,6 +21,12 @@ $rutas = [
     'clientes'     => ClientesController::class,
     'productos'    => ProductosController::class,
     'calendario'   => CalendarioController::class,
+    'asistencias'  => AsistenciasController::class,
+    'ventas'       => VentasController::class,
+    'donaciones'   => DonacionesController::class,
+    'pagos'        => PagosController::class,
+    'tesoreria'    => TesoreriaController::class,
+    'informes'     => InformesController::class,
 ];
 
 $c = $_GET['c'] ?? (Auth::check() ? 'dashboard' : 'auth');

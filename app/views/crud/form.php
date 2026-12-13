@@ -10,18 +10,21 @@ $tipoInput = ['rut' => 'text', 'texto' => 'text', 'email' => 'email', 'telefono'
   <?php if (!empty($errores['_general'])): ?><div class="alert alert-danger"><?= e($errores['_general']) ?></div><?php endif; ?>
   <?php if ($errores && empty($errores['_general'])): ?><div class="alert alert-danger py-2">Revisa los campos marcados en rojo.</div><?php endif; ?>
 
-  <form class="card card-body shadow-sm" method="post" action="<?= e($accion) ?>" novalidate>
+  <form class="card card-body shadow-sm" method="post" action="<?= e($accion) ?>" enctype="multipart/form-data" novalidate>
     <?= Csrf::field() ?>
     <div class="row g-3">
     <?php foreach ($d['campos'] as $k => $c):
         $val = (string)($datos[$k] ?? '');
         $inv = isset($errores[$k]) ? ' is-invalid' : '';
         $ro = $esEdicion && !empty($c['solo_crear']);
-        $req = empty($c['opcional']) && $c['tipo'] !== 'bool';
+        $req = empty($c['opcional']) && $c['tipo'] !== 'bool' && $c['tipo'] !== 'imagen';
     ?>
       <div class="col-12 col-md-<?= (int)($c['col'] ?? 6) ?>">
         <label class="form-label" for="<?= e($k) ?>"><?= e($c['label']) ?><?= $req ? '' : ' <span class="text-secondary small">(opcional)</span>' ?></label>
-        <?php if ($c['tipo'] === 'select' || $c['tipo'] === 'bool'):
+        <?php if ($c['tipo'] === 'imagen'): ?>
+          <?php if ($val !== ''): ?><div class="mb-2"><img src="<?= e(base_url() . '/' . $val) ?>" alt="Imagen actual" class="rounded border" style="max-height:120px;max-width:100%"></div><?php endif; ?>
+          <input class="form-control<?= $inv ?>" type="file" id="<?= e($k) ?>" name="<?= e($k) ?>" accept="image/jpeg,image/png,image/webp">
+        <?php elseif ($c['tipo'] === 'select' || $c['tipo'] === 'bool'):
             $ops = $c['tipo'] === 'bool' ? ['1' => 'Sí', '0' => 'No'] : $c['opciones']; ?>
           <select class="form-select<?= $inv ?>" id="<?= e($k) ?>" name="<?= e($k) ?>" <?= $req ? 'required' : '' ?>>
             <?php if ($c['tipo'] === 'select'): ?><option value="">Elige…</option><?php endif; ?>

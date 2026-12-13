@@ -11,6 +11,10 @@ $link = function (int $p) use ($modulo, $q, $filtros) {
 /** Da formato a una celda según el tipo de columna. */
 $fmt = function (array $fila, array $col): string {
     $v = $fila[$col[0]] ?? null;
+    if (($col[2] ?? '') === 'img') {
+        return $v ? '<img src="' . e(base_url() . '/' . $v) . '" alt="" class="rounded" style="width:44px;height:44px;object-fit:cover">'
+                  : '<span class="d-inline-flex align-items-center justify-content-center rounded bg-light text-secondary" style="width:44px;height:44px">📦</span>';
+    }
     if ($v === null || $v === '') { return '—'; }
     return match ($col[2] ?? 'texto') {
         'fecha' => e(fdate($v)),

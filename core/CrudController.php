@@ -50,15 +50,17 @@ abstract class CrudController extends Controller
         if ($this->isPost()) {
             $this->requirePost();
             [$datos, $errores] = CrudValidator::validar($d['campos'], $_POST, false);
+            $nuevas = $this->subirImagenes($d, $datos, $errores, null);
             if (!$errores) {
                 try {
                     CrudModel::insertar($d, $datos);
                     flash('success', ucfirst($d['singular']) . ' ' . ($d['genero'] === 'a' ? 'agregada' : 'agregado') . ' correctamente.');
                     $this->redirect($this->modulo);
                 } catch (PDOException $e) {
+                    Upload::borrar($nuevas);
                     $errores['_general'] = DbError::mensaje($e);
                 }
-            }
+            } else { Upload::borrar($nuevas); }
         }
         $this->view('crud/form', ['titulo' => ($d['genero'] === 'a' ? 'Nueva ' : 'Nuevo ') . $d['singular'], 'd' => $d, 'modo' => 'crear',
             'datos' => $datos, 'errores' => $errores, 'modulo' => $this->modulo, 'id' => '']);
@@ -77,15 +79,19 @@ abstract class CrudController extends Controller
             $this->requirePost();
             [$post, $errores] = CrudValidator::validar($d['campos'], $_POST, true);
             $datos = $post + $actual;
+            $nuevas = $this->subirImagenes($d, $post, $errores, $actual);
+            $datos = $post + $actual;
             if (!$errores) {
                 try {
                     CrudModel::actualizar($d, $id, $post);
+                    foreach ($nuevas as $k => $ruta) { Upload::borrar([$actual[$k] ?? null]); }
                     flash('success', ucfirst($d['singular']) . ' ' . ($d['genero'] === 'a' ? 'actualizada' : 'actualizado') . ' correctamente.');
                     $this->redirect($this->modulo);
                 } catch (PDOException $e) {
+                    Upload::borrar($nuevas);
                     $errores['_general'] = DbError::mensaje($e);
                 }
-            }
+            } else { Upload::borrar($nuevas); }
         }
         $this->view('crud/form', ['titulo' => 'Editar ' . $d['singular'], 'd' => $d, 'modo' => 'editar',
             'datos' => $datos, 'errores' => $errores, 'modulo' => $this->modulo, 'id' => $id]);
@@ -98,14 +104,37 @@ abstract class CrudController extends Controller
         $d = $this->def();
         $id = (string)($_POST['id'] ?? '');
         if (!empty($d['pk_rut'])) { $id = Rut::limpiar($id); }
+        $antes = CrudModel::buscar($d, $id);
         try {
-            CrudModel::eliminar($d, $id)
+            $ok = CrudModel::eliminar($d, $id);
+            if ($ok && $antes) {
+                foreach ($d['campos'] as $k => $c) { if ($c['tipo'] === 'imagen') { Upload::borrar([$antes[$k] ?? null]); } }
+            }
+            $ok
                 ? flash('success', ucfirst($d['singular']) . ' ' . ($d['genero'] === 'a' ? 'eliminada' : 'eliminado') . ' correctamente.')
                 : flash('warning', ucfirst($d['singular']) . ' no existe.');
         } catch (PDOException $e) {
             flash('danger', DbError::mensaje($e));
         }
         $this->redirect($this->modulo);
+    }
+
+    /**
+     * Guarda las imágenes subidas en los campos tipo 'imagen'. Devuelve [campo => ruta] de lo nuevo
+     * (para borrarlo si algo falla después). Si no se sube archivo, se conserva la imagen actual.
+     */
+    private function subirImagenes(array $d, array &$datos, array &$errores, ?array $actual): array
+    {
+        $nuevas = [];
+        foreach ($d['campos'] as $k => $c) {
+            if ($c['tipo'] !== 'imagen') { continue; }
+            $f = $_FILES[$k] ?? null;
+            if (!$f || ($f['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) { continue; }
+            $res = Upload::imagen($f, $c['carpeta']);
+            if (isset($res['error'])) { $errores[$k] = $res['error']; continue; }
+            $datos[$k] = $res['ruta']; $nuevas[$k] = $res['ruta'];
+        }
+        return $nuevas;
     }
 
     private function idDeUrl(array $d): string

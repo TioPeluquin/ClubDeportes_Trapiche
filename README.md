@@ -51,6 +51,20 @@ Flujo de una petición: `index.php` → `Controlador` → `Validator` → `Model
 - Cada cambio queda en la tabla `auditoria` con el **usuario real** que lo hizo.
 - Carpetas internas protegidas con `.htaccess`.
 
+## Cumplimiento de la pauta del Taller Integrador
+
+| Requisito | Dónde está |
+|---|---|
+| ≥ 6 interfaces con diseño consistente (Bootstrap) | Inicio, jugadores, trabajadores, directiva, asociaciones, calendario, asistencias, simpatizantes, clientes, productos, ventas, donaciones, pagos, tesorería, informes |
+| CRUD completo | Todos los mantenedores (`core/Crud*.php`) y jugadores |
+| Función principal del negocio | **Ventas**: `VentasController` + `Venta::crear()` (transacción: cliente + vendedor + varios productos → stock, total y tesorería se actualizan solos) |
+| Carga y visualización de imagen | Foto de producto: `core/Upload.php`, ruta guardada en `productos.imagen`, archivo en `uploads/productos/` |
+| Login / cierre de sesión | `AuthController` + `core/Auth.php` (bcrypt, bloqueo por intentos) |
+| ≥ 2 roles con permisos | Presidente, Tesorero y Secretaria (`config/permisos.php`, validado en el servidor) |
+| Hash seguro de claves | `password_hash()` (bcrypt) |
+| ≥ 4 triggers (2 con inserción/actualización en otra tabla, 2 con IF/CASE) | `database/fase1_migracion.sql`: p. ej. `trg_ventas_productos_*` (stock y total), movimientos de tesorería automáticos, validaciones de RUT/edad/cargo |
+| ≥ 3 procedimientos llamados desde PHP | `sp_crear_venta`, `sp_agregar_item_venta` (`app/models/Venta.php`), `sp_pagar_sueldo`, `sp_anular_pago` (`PagosController`) |
+
 ## CRUD genérico (Fase 3)
 
 Los 7 mantenedores (trabajadores, directiva, asociaciones, simpatizantes, clientes, productos y calendario) comparten un mismo motor:
@@ -66,5 +80,5 @@ Los 7 mantenedores (trabajadores, directiva, asociaciones, simpatizantes, client
 - [x] **Fase 1** · Base de datos blindada (`database/README_FASE1.md`)
 - [x] **Fase 2** · Arquitectura MVC, login y roles, panel, CRUD de jugadores, cambio de clave
 - [x] **Fase 3** · CRUD de trabajadores, directiva, asociaciones, simpatizantes, clientes, productos y calendario
-- [ ] **Fase 4** · Ventas con detalle, donaciones, pagos, asistencias y tesorería
-- [ ] **Fase 5** · Informes, pulido y documentación final
+- [x] **Fase 4** · Ventas con detalle, donaciones, pagos, asistencias, tesorería, informes e imagen de producto
+- [ ] **Fase 5** · Pulido y documentación final (informe en Word)

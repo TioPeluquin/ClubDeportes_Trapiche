@@ -30,6 +30,8 @@ final class DbError
         'ck_dir_correo' => 'El correo del integrante no es válido.',
         'ck_simp_correo' => 'El correo del simpatizante no es válido.',
         'ck_simp_tel' => 'El teléfono no es válido (8 a 14 dígitos, con + opcional).',
+        'ck_pago_monto' => 'El monto del pago debe ser mayor que cero.',
+        'ck_pago_benef' => 'El pago debe ser para un jugador o un trabajador, no ambos.',
         'ck_prod_stock' => 'El stock no puede ser negativo.',
         'ck_prod_precio' => 'El precio debe ser mayor que cero.',
     ];
