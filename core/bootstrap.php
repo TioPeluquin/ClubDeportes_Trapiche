@@ -45,7 +45,13 @@ function base_url(): string
     $dir = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/')), '/');
     return $dir;
 }
-function asset(string $path): string { return base_url() . '/assets/' . ltrim($path, '/'); }
+function asset(string $path): string
+{
+    // ?v=fecha-del-archivo: el navegador descarga el CSS/JS de nuevo cada vez que cambia
+    $file = ROOT . '/assets/' . ltrim($path, '/');
+    $v = is_file($file) ? '?v=' . filemtime($file) : '';
+    return base_url() . '/assets/' . ltrim($path, '/') . $v;
+}
 
 /** Construye una URL de la aplicación: url('jugadores','editar',['id'=>'1-9']) */
 function url(string $c = 'dashboard', string $a = 'index', array $q = []): string
