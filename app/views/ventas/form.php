@@ -29,7 +29,7 @@
           <?php foreach ($productos as $p): ?><option value="<?= (int)$p['id_producto'] ?>" data-precio="<?= (int)$p['precio'] ?>" data-stock="<?= (int)$p['stock'] ?>" <?= (string)$f['id_producto'] === (string)$p['id_producto'] ? 'selected' : '' ?>><?= e($p['nombre']) ?> · <?= e(clp($p['precio'])) ?> · stock <?= (int)$p['stock'] ?></option><?php endforeach; ?></select></div>
         <div class="col-4 col-md-2"><input class="form-control qty" type="number" name="cantidad[]" min="1" max="1000" value="<?= e($f['cantidad']) ?>" aria-label="Cantidad"></div>
         <div class="col-8 col-md-2 text-md-end fw-semibold sub">$0</div>
-        <div class="col-4 col-md-1 text-end"><button class="btn btn-sm btn-outline-danger quitar" type="button" aria-label="Quitar">✕</button></div>
+        <div class="col-4 col-md-1 text-end"><button class="btn btn-sm btn-outline-danger quitar" type="button" aria-label="Quitar">×</button></div>
       </div>
       <?php endforeach; ?>
     </div>

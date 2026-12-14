@@ -25,7 +25,7 @@ $claseContrato = ['Pagado' => 'text-success', 'No pagado' => 'text-secondary', '
   </div>
   <div class="col-12 col-md-2 d-flex gap-2">
     <button class="btn btn-outline-secondary flex-fill" type="submit">Filtrar</button>
-    <?php if ($q !== '' || $contrato !== '' || $posicion !== ''): ?><a class="btn btn-outline-secondary" href="<?= e(url('jugadores')) ?>" title="Limpiar">✕</a><?php endif; ?>
+    <?php if ($q !== '' || $contrato !== '' || $posicion !== ''): ?><a class="btn btn-outline-secondary" href="<?= e(url('jugadores')) ?>" title="Limpiar">×</a><?php endif; ?>
   </div>
 </form>
 

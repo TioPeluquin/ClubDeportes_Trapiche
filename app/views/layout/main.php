@@ -28,9 +28,9 @@ $cActual = $_GET['c'] ?? 'dashboard';
       <nav class="nav flex-column gap-1">
         <?php foreach (Auth::menu() as $mod => $def): ?>
           <?php if ($def['listo']): ?>
-            <a class="nav-link <?= $cActual === $mod ? 'active' : '' ?>" href="<?= e(url($mod)) ?>"><span><?= $def['icon'] ?></span><?= e($def['label']) ?></a>
+            <a class="nav-link <?= $cActual === $mod ? 'active' : '' ?>" href="<?= e(url($mod)) ?>"><?= Icons::svg($mod) ?><?= e($def['label']) ?></a>
           <?php else: ?>
-            <span class="nav-link disabled"><span><?= $def['icon'] ?></span><?= e($def['label']) ?><span class="badge text-bg-light border ms-auto">pronto</span></span>
+            <span class="nav-link disabled"><?= Icons::svg($mod) ?><?= e($def['label']) ?><span class="badge text-bg-light border ms-auto">pronto</span></span>
           <?php endif; ?>
         <?php endforeach; ?>
       </nav>

@@ -8,7 +8,7 @@
     <?php foreach ($items as $it): ?>
       <div class="d-flex align-items-center gap-3 py-2 border-bottom">
         <?php if ($it['imagen']): ?><img src="<?= e(base_url() . '/' . $it['imagen']) ?>" alt="" class="rounded" style="width:44px;height:44px;object-fit:cover">
-        <?php else: ?><span class="d-inline-flex align-items-center justify-content-center rounded bg-light" style="width:44px;height:44px">📦</span><?php endif; ?>
+        <?php else: ?><span class="d-inline-flex align-items-center justify-content-center rounded bg-light" style="width:44px;height:44px"><?= Icons::svg('productos', 22) ?></span><?php endif; ?>
         <div class="flex-grow-1"><div class="fw-semibold"><?= e($it['nombre']) ?></div><div class="small text-secondary"><?= (int)$it['cantidad'] ?> × <?= e(clp($it['precio_unitario'])) ?></div></div>
         <div class="fw-semibold"><?= e(clp($it['subtotal'])) ?></div>
       </div>

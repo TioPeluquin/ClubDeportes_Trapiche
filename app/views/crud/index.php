@@ -13,7 +13,7 @@ $fmt = function (array $fila, array $col): string {
     $v = $fila[$col[0]] ?? null;
     if (($col[2] ?? '') === 'img') {
         return $v ? '<img src="' . e(base_url() . '/' . $v) . '" alt="" class="rounded" style="width:44px;height:44px;object-fit:cover">'
-                  : '<span class="d-inline-flex align-items-center justify-content-center rounded bg-light text-secondary" style="width:44px;height:44px">📦</span>';
+                  : '<span class="d-inline-flex align-items-center justify-content-center rounded bg-light text-secondary" style="width:44px;height:44px">' . Icons::svg('productos', 22) . '</span>';
     }
     if ($v === null || $v === '') { return '—'; }
     return match ($col[2] ?? 'texto') {
@@ -50,7 +50,7 @@ $colEtiqueta = $d['etiqueta'] ?? $colTitulo;
   <?php endforeach; ?>
   <div class="col-12 col-md-auto d-flex gap-2">
     <button class="btn btn-outline-secondary flex-fill" type="submit">Filtrar</button>
-    <?php if ($q !== '' || array_filter($filtros, fn($v) => $v !== '')): ?><a class="btn btn-outline-secondary" href="<?= e(url($modulo)) ?>" title="Limpiar">✕</a><?php endif; ?>
+    <?php if ($q !== '' || array_filter($filtros, fn($v) => $v !== '')): ?><a class="btn btn-outline-secondary" href="<?= e(url($modulo)) ?>" title="Limpiar">×</a><?php endif; ?>
   </div>
 </form>
 
