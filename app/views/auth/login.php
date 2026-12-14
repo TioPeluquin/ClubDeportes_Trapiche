@@ -1,10 +1,11 @@
-<div class="text-center mb-4">
-  <div class="logo mx-auto mb-3">⚽</div>
-  <h1 class="h3"><?= e(cfg('app','name')) ?></h1>
-  <p class="text-secondary mb-0">Sistema de gestión del club</p>
+<div class="login-head text-center mb-4">
+  <div class="badge-cdt mx-auto mb-3" aria-hidden="true">CDT</div>
+  <h1><?= e(cfg('app','name')) ?></h1>
+  <p class="mb-0">Sistema de gestión del club</p>
 </div>
-<div class="card shadow-sm">
+<div class="card login-panel">
   <div class="card-body p-4">
+    <h2 class="h5 mb-3">Ingresa a tu cuenta</h2>
     <?php if ($error): ?><div class="alert alert-danger py-2" role="alert"><?= e($error) ?></div><?php endif; ?>
     <form method="post" action="<?= e(url('auth', 'login')) ?>" autocomplete="off">
       <?= Csrf::field() ?>
