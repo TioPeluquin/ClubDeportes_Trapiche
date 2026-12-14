@@ -51,3 +51,70 @@ body { background: var(--bs-tertiary-bg); }
 .login-body .alert { border-radius:.75rem; }
 @media (min-width: 576px) { .login-head h1 { white-space:nowrap; } }
 .pitch-static .pitch-lines > * { animation:none; }
+
+/* ===== Plataforma: sala técnica (cancha, tiza y marcador) ===== */
+:root { --pitch:#0d3a27; --pitch-2:#124a31; --chalk:#f3f6ef; --ink:#14231b;
+        --font-display: Bahnschrift, "DIN Alternate", "Segoe UI", system-ui, sans-serif; }
+.app-body { background-color:#f1f4ef; color:var(--ink);
+  background-image: repeating-linear-gradient(90deg, rgba(13,58,39,.028) 0 110px, transparent 110px 220px); background-attachment: fixed; }
+h1,h2,h3,h4,h5,.h1,.h2,.h3,.h4,.h5,.h6,.topbar-title { font-family:var(--font-display); font-weight:600; letter-spacing:.005em; }
+.breadcrumb-item a { color:var(--brand); }
+
+/* menú lateral */
+.sidebar { --bs-offcanvas-bg:var(--pitch); --bs-offcanvas-color:#fff; background:var(--pitch) !important; color:rgba(255,255,255,.88);
+  background-image: linear-gradient(180deg, rgba(255,255,255,.05), transparent 30%) !important; border-right:0 !important; }
+@media (min-width: 992px) { .sidebar { box-shadow: 4px 0 24px rgba(13,58,39,.18); } }
+.sidebar .offcanvas-title { font-family:var(--font-display); color:#fff; }
+.side-brand { padding:.35rem .35rem 1.1rem; margin-bottom:.9rem; border-bottom:1px solid rgba(255,255,255,.14); color:#fff; }
+.side-brand b { font-family:var(--font-display); font-size:1.05rem; font-weight:600; }
+.side-brand-sub { color:rgba(255,255,255,.7); font-size:.85rem; }
+.badge-sm { width:42px !important; height:42px !important; font-size:.8rem !important; border-width:2px !important; box-shadow:0 0 0 4px rgba(255,255,255,.1) !important; flex:none; }
+.sidebar .nav-link { color:rgba(255,255,255,.84); transition:background .15s; position:relative; }
+.sidebar .nav-link:hover { background:rgba(255,255,255,.09); color:#fff; }
+.sidebar .nav-link.active { background:var(--chalk); color:var(--pitch); font-weight:650; }
+.sidebar .nav-link.active::before { content:""; position:absolute; left:-1rem; top:.45rem; bottom:.45rem; width:4px; border-radius:0 3px 3px 0; background:#fff; }
+.sidebar .nav-link.disabled { color:rgba(255,255,255,.45); }
+.sidebar .nav-link.disabled .badge { background:rgba(255,255,255,.12) !important; color:rgba(255,255,255,.7) !important; border-color:rgba(255,255,255,.2) !important; }
+
+/* barra superior */
+.topbar { background:rgba(255,255,255,.92); backdrop-filter:blur(6px); border-bottom:1px solid rgba(13,58,39,.12); min-height:58px; }
+.topbar-title { color:var(--pitch); font-size:1.15rem; }
+.btn-user { border:1px solid rgba(13,58,39,.25); color:var(--pitch); background:#fff; }
+.btn-user:hover, .btn-user:focus, .btn-user.show { background:var(--chalk); color:var(--pitch); border-color:var(--brand); }
+
+/* tarjetas, tablas, formularios */
+.card { border:1px solid rgba(13,58,39,.1); border-radius:.9rem; box-shadow:0 1px 2px rgba(13,58,39,.05); }
+.table-light { --bs-table-bg:#e6efe8; --bs-table-color:var(--pitch); }
+.table > thead th { font-family:var(--font-display); font-weight:600; font-size:.9rem; white-space:nowrap; }
+.table-hover > tbody > tr:hover > * { --bs-table-hover-bg: rgba(31,122,77,.06); }
+.pill { color:var(--brand); background:rgba(31,122,77,.08); border-color:rgba(31,122,77,.35); }
+.form-control:focus, .form-select:focus { border-color:var(--brand); box-shadow:0 0 0 .25rem rgba(31,122,77,.2); }
+.page-link { color:var(--brand); } .page-item.active .page-link { background:var(--brand); border-color:var(--brand); }
+.btn-outline-secondary { --bs-btn-color:var(--pitch); --bs-btn-border-color:rgba(13,58,39,.3); --bs-btn-hover-bg:var(--pitch); --bs-btn-hover-border-color:var(--pitch); --bs-btn-hover-color:#fff; --bs-btn-active-bg:var(--pitch); --bs-btn-active-color:#fff; }
+
+/* inicio: marcador */
+.marcador { position:relative; overflow:hidden; border-radius:1rem; padding:1.4rem 1.5rem; color:#fff;
+  background: radial-gradient(circle at 88% 120%, transparent 0 78px, rgba(255,255,255,.16) 79px 81px, transparent 82px),
+              linear-gradient(90deg, transparent calc(88% - 1px), rgba(255,255,255,.14) calc(88% - 1px) calc(88% + 1px), transparent calc(88% + 1px)),
+              linear-gradient(135deg, var(--pitch-2), var(--pitch)); box-shadow:0 14px 34px rgba(13,58,39,.28); }
+.marcador-head { font-family:var(--font-display); font-size:1rem; color:rgba(255,255,255,.78); }
+.marcador-saldo { font-family:var(--font-display); font-weight:700; font-size:clamp(2.4rem, 8vw, 3.6rem); line-height:1.1; font-variant-numeric:tabular-nums; margin:.25rem 0 1.1rem; }
+.marcador-grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:.6rem; }
+.marcador-grid > div { background:rgba(0,0,0,.22); border:1px solid rgba(255,255,255,.12); border-radius:.7rem; padding:.6rem .8rem; }
+.marcador-grid span { display:block; font-size:.78rem; color:rgba(255,255,255,.72); }
+.marcador-grid b { font-family:var(--font-display); font-size:1.12rem; font-variant-numeric:tabular-nums; }
+
+/* inicio: pizarra, calendario, tarjetas */
+.pizarra svg { border-radius:.7rem; display:block; }
+.dot { display:inline-block; width:.8rem; height:.8rem; border-radius:50%; border:1.5px solid var(--pitch); vertical-align:-1px; }
+.dot-full { background:var(--pitch); }
+.fixture { display:flex; align-items:center; gap:.9rem; padding:.55rem 0; border-bottom:1px solid rgba(13,58,39,.09); }
+.fixture:last-child { border-bottom:0; }
+.fixture-fecha { width:50px; flex:none; text-align:center; border-radius:.6rem; padding:.3rem 0 .25rem; background:var(--chalk); border:1px solid rgba(13,58,39,.14); line-height:1.05; }
+.fixture-fecha b { display:block; font-family:var(--font-display); font-size:1.3rem; color:var(--pitch); }
+.fixture-fecha span { font-size:.72rem; color:var(--bs-secondary-color); }
+.fixture-hoy .fixture-fecha { background:var(--pitch); border-color:var(--pitch); }
+.fixture-hoy .fixture-fecha b, .fixture-hoy .fixture-fecha span { color:#fff; }
+.tarjeta { display:inline-block; width:16px; height:22px; border-radius:3px; flex:none; transform:rotate(-6deg); box-shadow:0 1px 3px rgba(0,0,0,.25); }
+.tarjeta-amarilla { background:#f2c230; }
+.marcador { display:flex; flex-direction:column; justify-content:space-between; }

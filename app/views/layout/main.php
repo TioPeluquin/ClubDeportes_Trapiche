@@ -11,19 +11,19 @@ $cActual = $_GET['c'] ?? 'dashboard';
   <link rel="stylesheet" href="<?= e(asset('vendor/bootstrap.min.css')) ?>">
   <link rel="stylesheet" href="<?= e(asset('css/app.css')) ?>">
 </head>
-<body>
+<body class="app-body">
 <div class="d-lg-flex">
 
   <!-- Menú lateral -->
   <aside class="offcanvas-lg offcanvas-start sidebar" tabindex="-1" id="menu">
     <div class="offcanvas-header">
       <h5 class="offcanvas-title"><?= e(cfg('app','name')) ?></h5>
-      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#menu" aria-label="Cerrar"></button>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#menu" aria-label="Cerrar"></button>
     </div>
     <div class="offcanvas-body d-block p-3">
-      <div class="d-none d-lg-flex align-items-center gap-2 mb-3">
-        <div class="logo" style="width:40px;height:40px;font-size:20px;border-radius:12px">⚽</div>
-        <b class="lh-sm"><?= e(cfg('app','name')) ?></b>
+      <div class="side-brand d-none d-lg-flex align-items-center gap-3">
+        <div class="badge-cdt badge-sm" aria-hidden="true">CDT</div>
+        <div class="lh-sm"><b>Club Deportivo</b><br><span class="side-brand-sub">Trapiche</span></div>
       </div>
       <nav class="nav flex-column gap-1">
         <?php foreach (Auth::menu() as $mod => $def): ?>
@@ -39,13 +39,13 @@ $cActual = $_GET['c'] ?? 'dashboard';
 
   <div class="flex-grow-1" style="min-width:0">
     <!-- Barra superior -->
-    <header class="navbar navbar-brand-bar navbar-dark sticky-top px-3">
+    <header class="navbar topbar sticky-top px-3">
       <div class="d-flex align-items-center gap-2">
-        <button class="btn btn-outline-light d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#menu" aria-controls="menu" aria-label="Abrir menú">☰</button>
-        <span class="navbar-text text-white fw-semibold"><?= e($titulo ?? '') ?></span>
+        <button class="btn btn-outline-dark d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#menu" aria-controls="menu" aria-label="Abrir menú">☰</button>
+        <span class="topbar-title"><?= e($titulo ?? '') ?></span>
       </div>
       <div class="dropdown">
-        <button class="btn btn-sm btn-outline-light dropdown-toggle" data-bs-toggle="dropdown"><?= e($user['nombre'] ?? '') ?> · <?= e($user['rol'] ?? '') ?></button>
+        <button class="btn btn-sm btn-user dropdown-toggle" data-bs-toggle="dropdown"><?= e($user['nombre'] ?? '') ?> · <?= e($user['rol'] ?? '') ?></button>
         <ul class="dropdown-menu dropdown-menu-end">
           <li><a class="dropdown-item" href="<?= e(url('perfil', 'clave')) ?>">Cambiar clave</a></li>
           <li><hr class="dropdown-divider"></li>
