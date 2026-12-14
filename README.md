@@ -83,3 +83,9 @@ Los 7 mantenedores (trabajadores, directiva, asociaciones, simpatizantes, client
 - [x] **Fase 3** · CRUD de trabajadores, directiva, asociaciones, simpatizantes, clientes, productos y calendario
 - [x] **Fase 4** · Ventas con detalle, donaciones, pagos, asistencias, tesorería, informes e imagen de producto
 - [ ] **Fase 5** · Pulido y documentación final (informe en Word)
+
+
+## Novedades (fase 5)
+- **Usuarios** (solo Presidente): crear usuario para un integrante de la directiva (el rol sale del cargo), restablecer clave, activar/desactivar y desbloquear.
+- **Planilla de asistencia**: se elige la actividad del calendario y se marca de una vez quién asistió (jugadores en Partidos; trabajadores en cualquier actividad).
+- **Venta**: el formulario solo ofrece vendedores con asistencia de tipo Venta en la fecha elegida (la regla también la exige el trigger `trg_ventas_bi`).

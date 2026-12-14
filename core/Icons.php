@@ -9,6 +9,8 @@ final class Icons
         'directiva'    => '<path d="M3 9l9-5 9 5"/><path d="M5 9v9M9.5 9v9M14.5 9v9M19 9v9"/><path d="M3 20h18"/>',
         'asociaciones' => '<path d="M3 12l5-4 4 2 4-2 5 4"/><path d="M8 8l-2 7 3 2 3-3M16 8l2 7-3 2-3-3"/>',
         'calendario'   => '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M8 14h2M14 14h2M8 17h2"/>',
+        'planilla'     => '<rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 9l1.5 1.5L12 8M8 15l1.5 1.5L12 14M14.5 9.5H17M14.5 15.5H17"/>',
+        'usuarios'     => '<circle cx="8.5" cy="14" r="4"/><path d="M11.5 11l8-8M16 6.5l2.5 2.5M14 8.5l2 2"/>',
         'asistencias'  => '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M8.5 13l2 2 4-4"/>',
         'simpatizantes'=> '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
         'clientes'     => '<circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.4"/><path d="M17 14a5 5 0 0 1 4 5"/>',

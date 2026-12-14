@@ -63,7 +63,9 @@ final class VentasController extends Controller
         $this->view('ventas/form', [
             'titulo' => 'Nueva venta', 'datos' => $datos, 'filas' => $filas, 'errores' => $errores,
             'clientes' => Database::all("SELECT rut_cliente, CONCAT(nombre_cliente,' ',apellido_cliente) AS n FROM clientes ORDER BY n"),
-            'vendedores' => Database::all("SELECT rut_trabajador, nombre_trabajador AS n FROM trabajadores WHERE departamento = 'Ventas' ORDER BY n"),
+            'vendedores' => Database::all("SELECT t.rut_trabajador, t.nombre_trabajador AS n,
+                   (SELECT GROUP_CONCAT(DISTINCT a.fecha) FROM asistencia_trabajadores a WHERE a.rut_trabajador = t.rut_trabajador AND a.tipo_actividad = 'Venta') AS fechas
+              FROM trabajadores t WHERE t.departamento = 'Ventas' ORDER BY n"),
             'productos' => Database::all('SELECT id_producto, nombre, precio, stock, imagen FROM productos ORDER BY nombre'),
         ]);
     }

@@ -11,10 +11,10 @@
         <?php foreach ($clientes as $c): ?><option value="<?= e($c['rut_cliente']) ?>" <?= $datos['rut_cliente'] === $c['rut_cliente'] ? 'selected' : '' ?>><?= e($c['n']) ?> (<?= e($c['rut_cliente']) ?>)</option><?php endforeach; ?></select>
         <?php if (isset($errores['rut_cliente'])): ?><div class="invalid-feedback"><?= e($errores['rut_cliente']) ?></div><?php endif; ?></div>
       <div class="col-12 col-md-6"><label class="form-label" for="rut_trabajador">Vendedor</label>
-        <select class="form-select <?= isset($errores['rut_trabajador']) ? 'is-invalid' : '' ?>" name="rut_trabajador" id="rut_trabajador"><option value="">Elige…</option>
-        <?php foreach ($vendedores as $c): ?><option value="<?= e($c['rut_trabajador']) ?>" <?= $datos['rut_trabajador'] === $c['rut_trabajador'] ? 'selected' : '' ?>><?= e($c['n']) ?></option><?php endforeach; ?></select>
+        <select class="form-select <?= isset($errores['rut_trabajador']) ? 'is-invalid' : '' ?>" name="rut_trabajador" id="rut_trabajador" data-planilla="<?= e(url('planilla', 'index', ['tipo' => 'trabajadores'])) ?>"><option value="">Elige…</option>
+        <?php foreach ($vendedores as $c): ?><option value="<?= e($c['rut_trabajador']) ?>" data-fechas="<?= e((string)$c['fechas']) ?>" <?= $datos['rut_trabajador'] === $c['rut_trabajador'] ? 'selected' : '' ?>><?= e($c['n']) ?></option><?php endforeach; ?></select>
         <?php if (isset($errores['rut_trabajador'])): ?><div class="invalid-feedback"><?= e($errores['rut_trabajador']) ?></div><?php endif; ?>
-        <div class="form-text">Solo trabajadores del departamento Ventas con asistencia registrada ese día.</div></div>
+        <div class="form-text" id="ayudaVendedor">Solo aparecen vendedores con asistencia registrada ese día.</div></div>
       <div class="col-12 col-md-4"><label class="form-label" for="fecha">Fecha</label>
         <input class="form-control <?= isset($errores['fecha']) ? 'is-invalid' : '' ?>" type="date" id="fecha" name="fecha" max="<?= e(date('Y-m-d')) ?>" value="<?= e($datos['fecha']) ?>">
         <?php if (isset($errores['fecha'])): ?><div class="invalid-feedback"><?= e($errores['fecha']) ?></div><?php endif; ?></div>
@@ -41,6 +41,20 @@
 <?php $scripts = <<<'JS'
 <script>
 (function () {
+  var selV = document.getElementById('rut_trabajador'), fecha = document.getElementById('fecha'), ayuda = document.getElementById('ayudaVendedor');
+  var opcionesV = Array.prototype.slice.call(selV.options).slice(1);
+  var urlPlanilla = selV.dataset.planilla;
+  function filtrarVendedores() {
+    var f = fecha.value, actual = selV.value, hay = 0;
+    opcionesV.forEach(function (o) { if (o.parentNode) o.parentNode.removeChild(o); });
+    opcionesV.forEach(function (o) {
+      if ((o.dataset.fechas || '').split(',').indexOf(f) !== -1) { selV.appendChild(o); hay++; }
+    });
+    selV.value = Array.prototype.some.call(selV.options, function (o) { return o.value === actual; }) ? actual : '';
+    ayuda.innerHTML = hay ? 'Vendedores con asistencia registrada el ' + f.split('-').reverse().join('-') + '.'
+      : 'Nadie tiene asistencia de Venta el ' + (f ? f.split('-').reverse().join('-') : 'día elegido') + '. <a href="' + urlPlanilla + '">Registrar asistencia</a> en la planilla.';
+  }
+  fecha.addEventListener('change', filtrarVendedores); filtrarVendedores();
   var cont = document.getElementById('filas');
   var fmt = function (n) { return '$' + n.toLocaleString('es-CL'); };
   function recalcular() {

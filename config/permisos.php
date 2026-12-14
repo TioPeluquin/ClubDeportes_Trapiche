@@ -16,6 +16,8 @@ return [
     'directiva'    => ['label' => 'Directiva',            'icon' => '🏛️', 'roles' => ['presidente' => $todo]],
     'asociaciones' => ['label' => 'Asociaciones',         'icon' => '🤝', 'roles' => ['presidente' => $todo, 'secretaria' => $todo]],
     'calendario'   => ['label' => 'Calendario y asistencia', 'icon' => '📅', 'roles' => ['presidente' => $todo, 'secretaria' => $todo]],
+    'planilla'     => ['label' => 'Planilla de asistencia', 'icon' => '✅', 'roles' => ['presidente' => $todo, 'secretaria' => $todo, 'tesorero' => ['ver', 'crear', 'editar']]],
+    'usuarios'     => ['label' => 'Usuarios',             'icon' => '🔑', 'roles' => ['presidente' => $todo]],
     'asistencias'  => ['label' => 'Asistencia trabajadores', 'icon' => '📋', 'roles' => ['presidente' => $todo, 'secretaria' => $todo]],
     'simpatizantes'=> ['label' => 'Simpatizantes',        'icon' => '❤️', 'roles' => ['presidente' => $todo, 'secretaria' => $todo, 'tesorero' => $ver]],
     'clientes'     => ['label' => 'Clientes',             'icon' => '🧑‍🤝‍🧑', 'roles' => ['presidente' => $todo, 'tesorero' => $todo, 'secretaria' => $ver]],
