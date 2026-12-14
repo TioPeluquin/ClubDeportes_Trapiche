@@ -89,3 +89,4 @@ Los 7 mantenedores (trabajadores, directiva, asociaciones, simpatizantes, client
 - **Usuarios** (solo Presidente): crear usuario para un integrante de la directiva (el rol sale del cargo), restablecer clave, activar/desactivar y desbloquear.
 - **Planilla de asistencia**: se elige la actividad del calendario y se marca de una vez quién asistió (jugadores en Partidos; trabajadores en cualquier actividad).
 - **Venta**: el formulario solo ofrece vendedores con asistencia de tipo Venta en la fecha elegida (la regla también la exige el trigger `trg_ventas_bi`).
+- **Clave temporal de un solo uso**: al crear un usuario o al darle una clave temporal, el Presidente recibe una clave que sirve una vez; en el primer ingreso el sistema obliga a crear una clave propia. Requiere importar `database/fase5_migracion.sql`.

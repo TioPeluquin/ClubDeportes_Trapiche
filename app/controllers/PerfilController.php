@@ -23,9 +23,10 @@ final class PerfilController extends Controller
 
             if (!$errores) {
                 try {
-                    Database::exec('UPDATE usuarios SET password_hash = ? WHERE id_usuario = ?',
+                    Database::exec('UPDATE usuarios SET password_hash = ?, debe_cambiar_clave = 0 WHERE id_usuario = ?',
                         [password_hash($nueva, PASSWORD_DEFAULT), $u['id']]);
                     session_regenerate_id(true);
+                    $_SESSION['user']['cambiar'] = false;
                     flash('success', 'Clave actualizada correctamente.');
                     $this->redirect('dashboard');
                 } catch (PDOException $e) {
@@ -33,6 +34,6 @@ final class PerfilController extends Controller
                 }
             }
         }
-        $this->view('perfil/clave', ['titulo' => 'Cambiar clave', 'errores' => $errores]);
+        $this->view('perfil/clave', ['titulo' => 'Cambiar clave', 'errores' => $errores, 'temporal' => !empty($u['cambiar'])]);
     }
 }

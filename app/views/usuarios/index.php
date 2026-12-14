@@ -8,7 +8,8 @@
   <div class="flex-grow-1" style="min-width:210px">
     <div class="fw-semibold"><?= e($f['nombre_directiva']) ?> <span class="pill ms-1"><?= e($f['cargo']) ?></span>
       <?php if ($tiene && !(int)$f['activo']): ?><span class="badge text-bg-secondary ms-1">Desactivado</span><?php endif; ?>
-      <?php if ($bloq): ?><span class="badge text-bg-warning ms-1">Bloqueado</span><?php endif; ?></div>
+      <?php if ($bloq): ?><span class="badge text-bg-warning ms-1">Bloqueado</span><?php endif; ?>
+      <?php if ($tiene && (int)$f['debe_cambiar_clave']): ?><span class="badge text-bg-info ms-1">Clave temporal pendiente</span><?php endif; ?></div>
     <?php if ($tiene): ?>
       <div class="small text-secondary">Usuario <b><?= e($f['username']) ?></b> · rol <?= e($f['rol']) ?> · último acceso <?= $f['ultimo_acceso'] ? e(date('d-m-Y H:i', strtotime($f['ultimo_acceso']))) : 'nunca' ?></div>
     <?php elseif (isset($roles[$f['cargo']])): ?>
@@ -19,7 +20,7 @@
   </div>
   <?php if ($tiene && Auth::can('usuarios', 'editar')): ?>
   <div class="d-flex flex-wrap gap-2">
-    <form method="post" action="<?= e(url('usuarios', 'clave')) ?>" onsubmit="return confirm('Se generará una clave nueva para este usuario. ¿Continuar?')"><?= Csrf::field() ?><input type="hidden" name="id" value="<?= (int)$f['id_usuario'] ?>"><button class="btn btn-sm btn-outline-secondary">Restablecer clave</button></form>
+    <form method="post" action="<?= e(url('usuarios', 'clave')) ?>" onsubmit="return confirm('Se generará una clave temporal de un solo uso para este usuario. ¿Continuar?')"><?= Csrf::field() ?><input type="hidden" name="id" value="<?= (int)$f['id_usuario'] ?>"><button class="btn btn-sm btn-outline-secondary">Dar clave temporal</button></form>
     <?php if ($bloq): ?><form method="post" action="<?= e(url('usuarios', 'desbloquear')) ?>"><?= Csrf::field() ?><input type="hidden" name="id" value="<?= (int)$f['id_usuario'] ?>"><button class="btn btn-sm btn-outline-secondary">Desbloquear</button></form><?php endif; ?>
     <?php if ((int)$f['id_usuario'] !== $yo): ?>
     <form method="post" action="<?= e(url('usuarios', 'estado')) ?>"><?= Csrf::field() ?><input type="hidden" name="id" value="<?= (int)$f['id_usuario'] ?>"><button class="btn btn-sm <?= (int)$f['activo'] ? 'btn-outline-danger' : 'btn-outline-success' ?>"><?= (int)$f['activo'] ? 'Desactivar' : 'Activar' ?></button></form>

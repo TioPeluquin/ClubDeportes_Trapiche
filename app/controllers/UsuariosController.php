@@ -12,7 +12,7 @@ final class UsuariosController extends Controller
         $this->authorize('ver');
         $filas = Database::all(
             "SELECT d.rut_directiva, d.nombre_directiva, d.cargo, d.estado AS dir_activa,
-                    u.id_usuario, u.username, u.rol, u.activo, u.ultimo_acceso, u.bloqueado_hasta
+                    u.id_usuario, u.username, u.rol, u.activo, u.debe_cambiar_clave, u.ultimo_acceso, u.bloqueado_hasta
                FROM directiva d LEFT JOIN usuarios u ON u.rut_directiva = d.rut_directiva
               ORDER BY u.id_usuario IS NULL, d.nombre_directiva");
         $this->view('usuarios/index', ['titulo' => 'Usuarios', 'filas' => $filas, 'yo' => Auth::user()['id'], 'roles' => self::ROLES]);
@@ -31,7 +31,6 @@ final class UsuariosController extends Controller
             $this->requirePost();
             $datos['rut_directiva'] = trim((string)($_POST['rut_directiva'] ?? ''));
             $datos['username'] = strtolower(trim((string)($_POST['username'] ?? '')));
-            $clave = (string)($_POST['clave'] ?? '');
             $dir = null;
             foreach ($elegibles as $e) { if ($e['rut_directiva'] === $datos['rut_directiva']) { $dir = $e; } }
             if (!$dir) { $errores['rut_directiva'] = 'Elige un integrante de la lista.'; }
@@ -40,15 +39,13 @@ final class UsuariosController extends Controller
             } elseif (Database::value('SELECT COUNT(*) FROM usuarios WHERE username = ?', [$datos['username']])) {
                 $errores['username'] = 'Ese nombre de usuario ya existe.';
             }
-            $generada = false;
-            if ($clave === '') { $clave = self::generarClave(); $generada = true; }
-            else { foreach (Auth::validarClaveNueva($clave, $clave) as $m) { $errores['clave'] = $m; } }
+            $clave = self::generarClave();
             if (!$errores) {
                 try {
-                    Database::exec('INSERT INTO usuarios (username, password_hash, rut_directiva, rol, activo) VALUES (?,?,?,?,1)',
+                    Database::exec('INSERT INTO usuarios (username, password_hash, rut_directiva, rol, activo, debe_cambiar_clave) VALUES (?,?,?,?,1,1)',
                         [$datos['username'], password_hash($clave, PASSWORD_DEFAULT), $dir['rut_directiva'], self::ROLES[$dir['cargo']]]);
-                    flash('success', 'Usuario «' . $datos['username'] . '» creado con rol ' . self::ROLES[$dir['cargo']] . '.'
-                        . ($generada ? ' Clave inicial: ' . $clave . ' (anótala ahora: no se vuelve a mostrar).' : ''));
+                    flash('success', 'Usuario «' . $datos['username'] . '» creado con rol ' . self::ROLES[$dir['cargo']] . '. Clave temporal: ' . $clave
+                        . ' (entrégasela al usuario; sirve una sola vez y al entrar deberá crear su propia clave).');
                     $this->redirect('usuarios');
                 } catch (PDOException $e) { $errores['_general'] = DbError::mensaje($e); }
             }
@@ -62,9 +59,9 @@ final class UsuariosController extends Controller
         $this->authorize('editar'); $this->requirePost();
         $u = $this->usuario();
         $clave = self::generarClave();
-        Database::exec('UPDATE usuarios SET password_hash = ?, intentos_fallidos = 0, bloqueado_hasta = NULL WHERE id_usuario = ?',
+        Database::exec('UPDATE usuarios SET password_hash = ?, debe_cambiar_clave = 1, intentos_fallidos = 0, bloqueado_hasta = NULL WHERE id_usuario = ?',
             [password_hash($clave, PASSWORD_DEFAULT), $u['id_usuario']]);
-        flash('success', 'Nueva clave de «' . $u['username'] . '»: ' . $clave . ' (anótala ahora: no se vuelve a mostrar).');
+        flash('success', 'Clave temporal de «' . $u['username'] . '»: ' . $clave . ' (sirve una sola vez; al entrar deberá crear su propia clave).');
         $this->redirect('usuarios');
     }
 

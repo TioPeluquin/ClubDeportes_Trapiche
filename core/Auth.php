@@ -58,6 +58,7 @@ final class Auth
             'rol'      => $u['rol'],
             'nombre'   => $u['nombre_directiva'],
             'cargo'    => $u['cargo'],
+            'cambiar'  => (int)($u['debe_cambiar_clave'] ?? 0) === 1,
         ];
         $_SESSION['last'] = time();
         return null;

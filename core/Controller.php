@@ -11,6 +11,10 @@ abstract class Controller
     {
         $u = Auth::user();
         if (!$u) { $this->redirect('auth', 'login'); }
+        if (!empty($u['cambiar']) && !($this instanceof PerfilController)) {
+            flash('warning', 'Estás usando una clave temporal. Crea tu propia clave para continuar.');
+            $this->redirect('perfil', 'clave');
+        }
         return $u;
     }
 

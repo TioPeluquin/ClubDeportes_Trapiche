@@ -15,10 +15,7 @@
     <div class="mb-3"><label class="form-label" for="username">Nombre de usuario</label>
       <input class="form-control <?= isset($errores['username']) ? 'is-invalid' : '' ?>" id="username" name="username" value="<?= e($datos['username']) ?>" maxlength="30" autocapitalize="none">
       <?php if (isset($errores['username'])): ?><div class="invalid-feedback"><?= e($errores['username']) ?></div><?php endif; ?></div>
-    <div class="mb-3"><label class="form-label" for="clave">Clave inicial</label>
-      <input class="form-control <?= isset($errores['clave']) ? 'is-invalid' : '' ?>" type="password" id="clave" name="clave" minlength="10">
-      <?php if (isset($errores['clave'])): ?><div class="invalid-feedback"><?= e($errores['clave']) ?></div><?php endif; ?>
-      <div class="form-text">Déjala vacía para generar una segura; se mostrará una sola vez. Si la escribes: mínimo 10 caracteres con letras y números.</div></div>
+    <div class="alert alert-light border small">Se generará una <b>clave temporal de un solo uso</b>. Al ingresar por primera vez, el usuario deberá crear su propia clave.</div>
     <div class="d-flex gap-2"><button class="btn btn-brand" type="submit">Crear usuario</button><a class="btn btn-outline-secondary" href="<?= e(url('usuarios')) ?>">Cancelar</a></div>
   </form>
   <?php endif; ?>
