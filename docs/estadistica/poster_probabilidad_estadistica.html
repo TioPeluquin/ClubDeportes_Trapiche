@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Póster guía · Probabilidad y Estadística · CD Trapiche</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0E5A2E}a:hover{color:#08301A}
+h2{margin:0;font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;font-size:30px;line-height:1;letter-spacing:0.02em;color:#0B2415}
+p{margin:0}
+.card{background:#FFFFFF;border-radius:12px;border:3px solid #FFFFFF;box-shadow:0 0 0 2px #0B2415;padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.tag{display:flex;align-items:center;gap:12px}
+.num{flex:none;width:46px;height:46px;border-radius:50%;background:#0B2415;color:#F5C518;font-family:'Bebas Neue',Impact,sans-serif;font-size:28px;display:flex;align-items:center;justify-content:center}
+.lbl{font-size:12px;font-weight:800;letter-spacing:0.1em;color:#0E5A2E;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div style="width: 1240px; height: 2180px; box-sizing: border-box; background: repeating-linear-gradient(90deg, #1F7A3C 0px, #1F7A3C 124px, #23853F 124px, #23853F 248px); font-family: Inter, sans-serif; color: #0B2415; font-size: 15px; line-height: 1.45; display: flex; flex-direction: column">
+
+<div style="flex: none; position: relative; overflow: hidden; background: #0B2415; color: #FFFFFF; padding: 46px 56px 40px; display: flex; gap: 32px; align-items: center">
+<div aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: rgba(255,255,255,0.14)"></div>
+<div aria-hidden="true" style="position: absolute; top: 50%; left: 50%; width: 200px; height: 200px; margin: -100px 0 0 -100px; border: 2px solid rgba(255,255,255,0.14); border-radius: 50%"></div>
+<div aria-hidden="true" style="position: absolute; top: 40px; bottom: 40px; left: -2px; width: 130px; border: 2px solid rgba(255,255,255,0.14)"></div>
+<div aria-hidden="true" style="position: absolute; top: 40px; bottom: 40px; right: -2px; width: 130px; border: 2px solid rgba(255,255,255,0.14)"></div>
+<div style="position: relative; flex: 1; display: flex; flex-direction: column; gap: 12px">
+<p style="font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #F5C518; font-weight: 800">Taller integrador · Club Deportivo Trapiche · Guía para exponer</p>
+<h1 style="margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 76px; line-height: 0.95; letter-spacing: 0.01em">¿Dónde está la Probabilidad y Estadística en mi sistema?</h1>
+<p style="font-size: 17px; color: #CFE3D5; max-width: 720px">La base de datos <b style="color: #FFFFFF">cd_trapiche</b> es un estudio estadístico: cada <b style="color: #FFFFFF">fila</b> es una unidad de observación, cada <b style="color: #FFFFFF">columna</b> una variable, y las <b style="color: #FFFFFF">vistas SQL</b> calculan estadística descriptiva en tiempo real.</p>
+</div>
+<div style="position: relative; flex: none; width: 270px; background: #000000; border: 3px solid #F5C518; border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; font-family: 'Bebas Neue', Impact, sans-serif">
+<p style="font-size: 16px; letter-spacing: 0.12em; color: #F5C518; text-align: center">Marcador final</p>
+<div style="display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; text-align: center">
+<p style="font-size: 20px; line-height: 1.05; color: #FFFFFF">CD<br>Trapiche</p>
+<p style="font-size: 48px; line-height: 1; color: #FFFFFF; background: #1A1A1A; border-radius: 6px; padding: 2px 10px">12</p>
+<p style="font-size: 20px; line-height: 1.05; color: #FFFFFF">Prob. y<br>Estadística</p>
+</div>
+<p style="font-family: Inter, sans-serif; font-size: 12px; color: #D9D9D9; text-align: center">12 jugadas para explicar el proyecto</p>
+</div>
+</div>
+
+<div style="flex: 1; padding: 34px 56px 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-content: start">
+
+<div class="card">
+<div class="tag"><span class="num">01</span><div><p class="lbl">Población y muestra</p><h2>La BD como estudio</h2></div></div>
+<p><b>Población:</b> todos los jugadores, socios, ventas y donaciones del club.</p>
+<p><b>Muestra:</b> los registros cargados (6 jugadores, 6 ventas, 6 donaciones, 18 movimientos de tesorería, nov–dic 2026).</p>
+<p><b>Unidad de observación:</b> una fila. <b>Variable:</b> una columna.</p>
+</div>
+
+<div class="card" style="grid-column: span 2">
+<div class="tag"><span class="num">02</span><div><p class="lbl">Tipos de variables</p><h2>Clasifico las columnas de mis tablas</h2></div></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 22px; font-size: 14.5px">
+<p><b>Cualitativa nominal:</b> posición, localidad, tipo_actividad, departamento, tipo_contrato</p>
+<p><b>Cualitativa ordinal:</b> cargo de la directiva (Presidente › Vicepresidente › Tesorero…)</p>
+<p><b>Cuantitativa discreta:</b> cantidad, stock, cant_compras, cant_donaciones</p>
+<p><b>Cuantitativa continua:</b> altura, peso, edad (desde fecha_nacimiento)</p>
+<p><b>Dicotómica (0/1):</b> malla_enviada, estado de directiva, pago pendiente/pagado</p>
+<p><b>Monto ($):</b> cuantitativa, se trata como continua (ventas, donaciones, sueldos)</p>
+</div>
+</div>
+
+<div class="card" style="grid-column: span 2; gap: 12px">
+<div class="tag"><span class="num">03</span><div><p class="lbl">Tendencia central y dispersión</p><h2>Ventas, donaciones y sueldos</h2></div></div>
+<div style="display: grid; grid-template-columns: 1.3fr repeat(5, minmax(0, 1fr)); font-size: 14px; border-radius: 8px; overflow: hidden">
+<p style="padding: 8px 8px; font-weight: 700; background: #0B2415; color: #FFFFFF">Variable (n)</p><p style="padding: 8px 4px; font-weight: 700; background: #0B2415; color: #FFFFFF">Media</p><p style="padding: 8px 4px; font-weight: 700; background: #0B2415; color: #FFFFFF">Mediana</p><p style="padding: 8px 4px; font-weight: 700; background: #0B2415; color: #FFFFFF">Moda</p><p style="padding: 8px 4px; font-weight: 700; background: #0B2415; color: #FFFFFF">Desv. s</p><p style="padding: 8px 4px; font-weight: 700; background: #0B2415; color: #FFFFFF">CV</p>
+<p style="padding: 8px 8px; background: #EEF5EF">Total venta (6)</p><p style="padding: 8px 4px; background: #EEF5EF">$9.200</p><p style="padding: 8px 4px; background: #EEF5EF">$5.000</p><p style="padding: 8px 4px; background: #EEF5EF">$5.000</p><p style="padding: 8px 4px; background: #EEF5EF">$7.309</p><p style="padding: 8px 4px; background: #EEF5EF">79%</p>
+<p style="padding: 8px 8px">Donación (6)</p><p style="padding: 8px 4px">$10.167</p><p style="padding: 8px 4px">$9.000</p><p style="padding: 8px 4px">no hay</p><p style="padding: 8px 4px">$6.369</p><p style="padding: 8px 4px">63%</p>
+<p style="padding: 8px 8px; background: #EEF5EF">Sueldo (6)</p><p style="padding: 8px 4px; background: #EEF5EF">$403.333</p><p style="padding: 8px 4px; background: #EEF5EF">$405.000</p><p style="padding: 8px 4px; background: #EEF5EF">bimodal</p><p style="padding: 8px 4px; background: #EEF5EF">$80.167</p><p style="padding: 8px 4px; background: #EEF5EF">20%</p>
+</div>
+<p style="background: #FFF6D1; border-radius: 8px; padding: 10px 14px; font-size: 14.5px"><b>Qué digo:</b> en ventas la media ($9.200) es casi el doble de la mediana ($5.000) → <b>asimetría positiva</b>: dos ventas con camiseta ($18.000 y $19.200) tiran la media hacia arriba. Por eso la <b>mediana</b> representa mejor la venta típica. Sueldos tienen CV 20% → mucho más homogéneos.</p>
+</div>
+
+<div class="card" style="position: relative">
+<div aria-hidden="true" style="position: absolute; top: 18px; right: 20px; width: 30px; height: 42px; background: #D7261E; border-radius: 4px; transform: rotate(10deg)"></div>
+<div class="tag"><span class="num">04</span><div><p class="lbl" style="color: #B3201A">Tarjeta roja al dato</p><h2>Dato atípico</h2></div></div>
+<p>Un registro de prueba tiene <b>altura 1,00 m</b> y fecha <b>0000-00-00</b>. Es un <b>outlier</b> por error de captura, no un dato real.</p>
+<p>Lo excluyo del análisis (n = 5) y los <b>triggers</b> de la Fase 1 validan edad y RUT para que no vuelva a entrar.</p>
+<p style="font-size: 14px; color: #4A5A50">Sin limpiar, la altura media bajaría de 1,80 a 1,65 m.</p>
+</div>
+
+<div class="card">
+<div class="tag"><span class="num">05</span><div><p class="lbl">Plantel (n = 5)</p><h2>Jugadores</h2></div></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<div style="background: #EEF5EF; border-radius: 8px; padding: 8px 10px"><p style="font-family: 'Bebas Neue', Impact, sans-serif; font-size: 30px; line-height: 1">1,80 m</p><p style="font-size: 12.5px">altura media · CV 3%</p></div>
+<div style="background: #EEF5EF; border-radius: 8px; padding: 8px 10px"><p style="font-family: 'Bebas Neue', Impact, sans-serif; font-size: 30px; line-height: 1">74,2 kg</p><p style="font-size: 12.5px">peso medio · CV 7%</p></div>
+<div style="background: #EEF5EF; border-radius: 8px; padding: 8px 10px"><p style="font-family: 'Bebas Neue', Impact, sans-serif; font-size: 30px; line-height: 1">23 años</p><p style="font-size: 12.5px">edad media · 21 a 25</p></div>
+<div style="background: #EEF5EF; border-radius: 8px; padding: 8px 10px"><p style="font-family: 'Bebas Neue', Impact, sans-serif; font-size: 30px; line-height: 1">23,3</p><p style="font-size: 12.5px">IMC medio</p></div>
+</div>
+<p>s altura = 0,05 · s peso = 5,5 → CV bajos: <b>plantel homogéneo</b> en físico.</p>
+</div>
+
+<div class="card">
+<div class="tag"><span class="num">06</span><div><p class="lbl">Correlación y regresión</p><h2>Altura vs. peso</h2></div></div>
+<p>Pearson <b>r = 0,996</b> (R² = 0,99): relación lineal positiva muy fuerte.</p>
+<p style="font-family: 'Bebas Neue', Impact, sans-serif; font-size: 26px; letter-spacing: 0.02em; background: #0B2415; color: #F5C518; border-radius: 8px; padding: 8px 12px">peso ≈ −110,3 + 103,5 · altura</p>
+<p style="font-size: 14px; color: #4A5A50">Ojo: con n = 5 y datos de ejemplo, r tan alto no se generaliza.</p>
+</div>
+
+<div class="card">
+<div class="tag"><span class="num">07</span><div><p class="lbl">Frecuencias</p><h2>Tabla de posiciones: ventas</h2></div></div>
+<div style="display: flex; flex-direction: column; gap: 5px; font-size: 13.5px">
+<div style="display: grid; grid-template-columns: 22px 84px 1fr 58px; align-items: center; gap: 8px"><b>1</b><span>Bebida</span><div style="height: 14px; width: 100%; background: #1F7A3C; border-radius: 3px"></div><span>6 · 33%</span></div>
+<div style="display: grid; grid-template-columns: 22px 84px 1fr 58px; align-items: center; gap: 8px"><b>2</b><span>Sopaipilla</span><div style="height: 14px; width: 67%; background: #1F7A3C; border-radius: 3px"></div><span>4 · 22%</span></div>
+<div style="display: grid; grid-template-columns: 22px 84px 1fr 58px; align-items: center; gap: 8px"><b>3</b><span>Completo</span><div style="height: 14px; width: 50%; background: #1F7A3C; border-radius: 3px"></div><span>3 · 17%</span></div>
+<div style="display: grid; grid-template-columns: 22px 84px 1fr 58px; align-items: center; gap: 8px"><b>4</b><span>Camiseta</span><div style="height: 14px; width: 33%; background: #1F7A3C; border-radius: 3px"></div><span>2 · 11%</span></div>
+<div style="display: grid; grid-template-columns: 22px 84px 1fr 58px; align-items: center; gap: 8px"><b>4</b><span>Café</span><div style="height: 14px; width: 33%; background: #1F7A3C; border-radius: 3px"></div><span>2 · 11%</span></div>
+<div style="display: grid; grid-template-columns: 22px 84px 1fr 58px; align-items: center; gap: 8px"><b>6</b><span>Agua</span><div style="height: 14px; width: 17%; background: #1F7A3C; border-radius: 3px"></div><span>1 · 6%</span></div>
+</div>
+<p style="font-size: 14px">18 unidades · vista <b>v_ventas_por_producto</b>.</p>
+</div>
+
+<div class="card">
+<div class="tag"><span class="num">08</span><div><p class="lbl">Probabilidad</p><h2>Frecuencial y condicional</h2></div></div>
+<p>P(próxima unidad sea bebida) ≈ 6/18 = <b>1/3</b></p>
+<p>A = venta &gt; $10.000 · B = incluye camiseta</p>
+<p>P(A) = 2/6 = <b>0,33</b> · P(B) = 2/6 = <b>0,33</b></p>
+<p>P(A | B) = <b>1</b> ≠ P(A) → A y B son <b>dependientes</b>.</p>
+<p>Complemento: P(no camiseta) = 1 − 1/3 = <b>2/3</b></p>
+</div>
+
+<div class="card">
+<div class="tag"><span class="num">09</span><div><p class="lbl">Distribuciones</p><h2>Binomial y Poisson</h2></div></div>
+<p><b>Binomial:</b> 3 de 6 ventas incluyen bebida (p = 0,5). P(≥ 2 de las próximas 3 la incluyan) = <b>0,50</b>.</p>
+<p><b>Poisson:</b> 6 ventas en 4 jornadas de venta → λ = <b>1,5</b> ventas por jornada.</p>
+<p>P(0 ventas) = e<sup>−1,5</sup> ≈ <b>0,22</b> · P(≥ 1) ≈ <b>0,78</b></p>
+</div>
+
+<div class="card">
+<div class="tag"><span class="num">10</span><div><p class="lbl">Tesorería</p><h2>Proporciones</h2></div></div>
+<p>Ingresos <b>$2.616.200</b> · Egresos <b>$1.920.000</b></p>
+<p>Saldo <b>$696.200</b> (vista v_saldo_tesoreria)</p>
+<p>Ventas + donaciones = <b>4,4%</b> de los ingresos; el resto es el saldo inicial.</p>
+<p>Asistencia: 2 de 4 partidos = <b>50%</b> (frecuencia relativa en v_asistencia_jugadores).</p>
+</div>
+
+<div class="card" style="grid-column: span 3">
+<div class="tag"><span class="num">11</span><div><p class="lbl">Inferencia</p><h2>Intervalo de confianza y prueba de hipótesis</h2></div></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<p><b>IC 95% de la venta media</b> (t de Student, gl = 5):</p>
+<p style="font-family: 'Bebas Neue', Impact, sans-serif; font-size: 32px; line-height: 1; color: #0E5A2E">[$1.529 ; $16.871]</p>
+<p style="font-size: 14px">Muy ancho porque n = 6 → hay que juntar más ventas para estimar bien.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<p><b>¿Vende más un trabajador que otro?</b> H₀: μ₁ = μ₂</p>
+<p style="font-size: 14px">Carolina: media $8.667 · Jorge: media $9.733</p>
+<p style="font-size: 14px">t de Welch, <b>p = 0,88</b> &gt; 0,05 → <b>no se rechaza H₀</b>: no hay evidencia de diferencia.</p>
+</div>
+</div>
+</div>
+
+<div style="grid-column: span 3; background: #0B2415; color: #FFFFFF; border-radius: 12px; box-shadow: 0 0 0 2px #F5C518; padding: 22px 26px; display: flex; flex-direction: column; gap: 14px">
+<div class="tag"><span class="num" style="background: #F5C518; color: #0B2415">12</span><div><p class="lbl" style="color: #F5C518">Pitazo final</p><h2 style="color: #FFFFFF">Frases para el profesor</h2></div></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; font-size: 15px; color: #E3EEE6">
+<p>“Las <b style="color: #FFFFFF">vistas SQL</b> (SUM, COUNT, AVG, porcentajes) son estadística descriptiva automática: el club ve sus indicadores sin calcular a mano.”</p>
+<p>“Los <b style="color: #FFFFFF">triggers</b> garantizan la calidad de los datos: sin datos limpios, cualquier media o probabilidad sale sesgada.”</p>
+<p>“Con más registros podría <b style="color: #FFFFFF">estimar demanda</b> por jornada (Poisson) y planificar el stock con intervalos de confianza.”</p>
+</div>
+</div>
+
+</div>
+</div>
+</body>
+</html>
